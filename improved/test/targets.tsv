@@ -1,0 +1,17 @@
+row	focal_mean	focal_sd	other_mean	other_sd	place
+_n	534		421		Table 2 header, page 5
+female	0.85		0.6		Table 2, page 5
+white	0.77		0.76		Table 2, page 5
+age	41.17	11.63	38.23	13.84	Table 2, page 5
+hs_or_less	0.14		0.25		Table 2, page 5
+some_college	0.36		0.41		Table 2, page 5
+college_plus	0.5		0.34		Table 2, page 5
+multi	0.41		0.4		Table 2, page 5
+primary_income	0.58		0.56		Table 2, page 5
+hourly_no_tips	9.50	6.61	10.15	7.43	Table 2, page 5; footnote 3, page 8
+hourly_tips	13.09	8.48	13.51	7.99	Table 2, page 5; footnote 3, page 8
+hours	32.19	17.74	23.62	14.31	Table 2, page 5; text page 9 (main number)
+wait_pct	20	19	13	15	Table 2, page 5
+fever	47.16	35.63	26.91	31.18	Table 2, page 5
+app_fair	3.37	1.99	4.95	1.87	Table 2, page 5
+job_sat	3.48	2.02	4.98	1.78	Table 2, page 5

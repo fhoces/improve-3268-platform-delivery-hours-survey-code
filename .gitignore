@@ -1,0 +1,6 @@
+__pycache__/
+*.pdf
+*.zip
+improved/inputs/*.csv
+fake/
+madeup/

@@ -1,0 +1,33 @@
+{
+  "_note": "Every open choice of the paper, with its place. See log/frozen.txt for the reasons.",
+  "columns": {
+    "_note": "our name -> name in the authors' file; identity for the made-up files",
+    "resp_id": "resp_id", "finished": "finished", "channel": "channel",
+    "primary_platform": "primary_platform", "platforms": "platforms",
+    "gender": "gender", "race": "race", "age": "age", "education": "education",
+    "primary_income": "primary_income", "hours_primary": "hours_primary", "hours_all": "hours_all",
+    "earn_week": "earn_week", "tips_week": "tips_week", "expenses_week": "expenses_week",
+    "wait_pct": "wait_pct", "fever": "fever", "app_fair": "app_fair", "job_sat": "job_sat"
+  },
+  "sample": {"value": "completed_only", "options": ["completed_only", "all_began"], "place": "page 4: results based on the completed surveys only"},
+  "focal_platform": {"value": "Instacart", "place": "page 5, Table 2 header: Instacart against Other"},
+  "grouping": {"value": "primary_platform", "options": ["primary_platform"], "place": "page 5: working primarily for Instacart or primarily for another platform"},
+  "multi_platform_rows": {"value": "once_by_primary", "options": ["once_by_primary"], "place": "page 5: Table 2 specific to the primary platform"},
+  "hours_source": {"value": "hours_primary", "options": ["hours_primary", "hours_all"], "place": "page 9: hours a week on the platform"},
+  "missing": {"value": "available_cases", "options": ["available_cases", "listwise"], "place": "not stated; Table 3 Ns show item blanks"},
+  "sd_ddof": {"value": 1, "options": [1, 0], "place": "not stated; Table 2 note: standard deviations"},
+  "hours_trim_above": {"value": null, "options": [null, 168], "place": "not stated; no cleaning named"},
+  "expenses": {"value": "already_net", "options": ["already_net", "deduct"], "place": "footnote 3, page 8: reported earnings, after expenses"},
+  "hourly_method": {"value": "mean_of_personal_ratios", "options": ["mean_of_personal_ratios"], "place": "footnote 3, page 8: a person's average pay per hour"},
+  "female_other_answers": {"value": "zero", "options": ["zero", "blank"], "place": "not stated; Table 2 Female (0/1)"},
+  "white_def": {"value": "any_mention", "options": ["any_mention", "alone"], "place": "not stated; Table 2 White (0/1)"},
+  "education_map": {"value": {
+      "Less than high school": "hs_or_less", "High school or GED": "hs_or_less",
+      "Some college": "some_college", "Associate degree": "some_college",
+      "Bachelor's degree": "college_plus", "Graduate degree": "college_plus"},
+    "place": "page 5, Table 2: three categories; associate degree is the open point (alternative college_plus)"},
+  "multi_platform_def": {"value": 2, "place": "page 5: works on multiple platforms = two or more listed"},
+  "yes_value": "Yes",
+  "list_separator": ";",
+  "pct_difference_base": {"value": "other", "options": ["other", "focal"], "place": "page 9: percent difference of the weekly hours, other platforms as the base"}
+}

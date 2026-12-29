@@ -1,0 +1,2 @@
+# Other numbers printed in the paper that the generator of made-up files must not hold (pages 4, 5, 8, 9; Table 1)
+955 1781 1,781 1289 1,289 664 492 291 559 64434 64,434 2976 2,976 40.98 11.74 0.81 0.11 0.64 0.69 0.45 0.63 32.2 23.6

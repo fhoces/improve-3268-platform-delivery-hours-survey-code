@@ -1,0 +1,16 @@
+switch	value	place in the paper
+sample	completed_only	page 4: results based on the completed surveys only
+focal_platform	Instacart	page 5, Table 2 header: Instacart against Other
+grouping	primary_platform	page 5: working primarily for Instacart or primarily for another platform
+multi_platform_rows	once_by_primary	page 5: Table 2 specific to the primary platform
+hours_source	hours_primary	page 9: hours a week on the platform
+missing	available_cases	not stated; Table 3 Ns show item blanks
+sd_ddof	1	not stated; Table 2 note: standard deviations
+hours_trim_above	None	not stated; no cleaning named
+expenses	already_net	footnote 3, page 8: reported earnings, after expenses
+hourly_method	mean_of_personal_ratios	footnote 3, page 8: a person's average pay per hour
+female_other_answers	zero	not stated; Table 2 Female (0/1)
+white_def	any_mention	not stated; Table 2 White (0/1)
+education_map	{'Less than high school': 'hs_or_less', 'High school or GED': 'hs_or_less', 'Some college': 'some_college', 'Associate degree': 'some_college', "Bachelor's degree": 'college_plus', 'Graduate degree': 'college_plus'}	page 5, Table 2: three categories; associate degree is the open point (alternative college_plus)
+multi_platform_def	2	page 5: works on multiple platforms = two or more listed
+pct_difference_base	other	page 9: percent difference of the weekly hours, other platforms as the base

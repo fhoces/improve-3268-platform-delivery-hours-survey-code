@@ -1,0 +1,3 @@
+No number of the study is computed here. The authors' survey answers are private, and the chain has run on made-up
+files only. Its tests and the planted errors they catch are in test/RESULTS.txt. Whoever has the survey file runs
+python3 code/run_all.py <folder with responses.csv> and then python3 test/compare_to_paper.py out/

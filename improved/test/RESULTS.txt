@@ -1,0 +1,34 @@
+PASSED	T1 every cell equals the second computation, seed 1	hourly_no_tips other: ours 11.770124, second computation 11.770124
+PASSED	T2 group sizes equal the second computation and sum to completed rows, seed 1	ours 102/192, second 102/192
+PASSED	T3 percent difference of weekly hours, seed 1	ours 23.2, second 23.23
+PASSED	T1 every cell equals the second computation, seed 2	hourly_tips other: ours 13.790121, second computation 13.790121
+PASSED	T2 group sizes equal the second computation and sum to completed rows, seed 2	ours 94/180, second 94/180
+PASSED	T3 percent difference of weekly hours, seed 2	ours 33.4, second 33.42
+PASSED	T1 every cell equals the second computation, seed 3	age other: ours 38.411168, second computation 38.411168
+PASSED	T2 group sizes equal the second computation and sum to completed rows, seed 3	ours 110/210, second 110/210
+PASSED	T3 percent difference of weekly hours, seed 3	ours 17.8, second 17.78
+PASSED	T8 hand-made edge cases equal the second computation	all cells equal
+PASSED	T4 the generator of made-up files holds no printed number	hits: []
+PASSED	T5 a missing input stops the run	STOP: <temp>/empty/responses.csv is missing. The survey answers are private to the authors; see IMPROVEMENT-REPORT.md.
+PASSED	T6 switch sample = all_began runs and moves the table	rc 0
+PASSED	T6 switch hours_source = hours_all runs and moves the table	rc 0
+PASSED	T6 switch missing = listwise runs and moves the table	rc 0
+PASSED	T6 switch sd_ddof = 0 runs and moves the table	rc 0
+PASSED	T6 switch hours_trim_above = 168 runs and moves the table	rc 0
+PASSED	T6 switch expenses = deduct runs and moves the table	rc 0
+PASSED	T6 switch female_other_answers = blank runs and moves the table	rc 0
+PASSED	T6 switch white_def = alone runs and moves the table	rc 0
+PASSED	T6 switch pct_difference_base = focal runs and moves the table	rc 0
+PASSED	T7 match rule: printed values match, one cent off misses	True, True
+PASSED	planted error caught: P1 wrong filter on platform: anyone listing Instacart	seed 1: T1
+PASSED	planted error caught: P2 multi-platform workers counted twice	run stopped: ['STOP: a structural check failed, see checks.txt']
+PASSED	planted error caught: P3 blanks coded as zero	run stopped: ["STOP: education answers not in the map: ['0']"]
+PASSED	planted error caught: P3b blank numbers (hours, earnings, scales) coded as zero	seed 1: T1
+PASSED	planted error caught: P2b multi-platform workers counted twice, duplicate check removed	seed 1: T1
+PASSED	planted error caught: P4 incomplete surveys kept	seed 1: T1
+PASSED	planted error caught: P5 wrong grouping: Shipt with Instacart	seed 1: T1
+PASSED	planted error caught: P6 total hours in place of primary-platform hours	seed 1: T1
+PASSED	planted error caught: P7 hourly earnings as ratio of group means	seed 1: T1
+PASSED	planted error caught: P8 SD with n in place of n - 1	seed 1: T1
+PASSED	planted error caught: P9 zero hours kept in the hourly denominator	T8: hourly_no_tips focal: ours inf, second computation 4.730159
+PASSED	planted error caught: P10 standard deviations never computed	seed 1: T1

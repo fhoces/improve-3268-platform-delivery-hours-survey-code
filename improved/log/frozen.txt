@@ -1,0 +1,98 @@
+FROZEN NOTE, study 3268 (public copy: a quote of the paper of 12 words or more is paraphrased in brackets;
+otherwise as written) (Griesbach, Reich, Elliott-Negri and Milkman, 2019, "Algorithmic Control in Platform
+Food Delivery Work", Socius 5, https://doi.org/10.1177/2378023119870041). Written before any code was written or run.
+Clock (from `date`): Tue Dec 29 11:42:05 PST 2026
+
+WHAT THIS BUILD IS
+Approach: the survey answers are private and nothing of the authors is published
+(search of 29 December: search/SEARCH.md, 7 requests, no package). Code of ours, written from the paper, from survey
+answers of the shape the paper describes to Table 2, tested on made-up files only. Target level 4, mark "our code,
+never run on the authors' data". Made-up data never give a number of the study, and no number below is computed by us.
+
+Why not "no gain possible": the main number is a mean of the respondents' own answers by group (a computation on
+private records), not arithmetic on printed results and not a count of the authors' reading of interviews. The
+qualitative claim (Instacart controls time and activities more tightly) rests on the interviews and is not rebuilt.
+
+MAIN NUMBER (target, for whoever later has the data)
+Weekly hours, mean (SD): primarily Instacart 32.19 (17.74), n = 534; primarily another platform 23.62 (14.31),
+n = 421. Table 2, page 5; text page 9, which adds "a 36 percent difference" (32.19 / 23.62 - 1).
+Side numbers: every other row of Table 2 (page 5), same two columns. [Public copy: the values are listed in test/targets.tsv
+and are left out here, so that the table is not repeated.]
+Page 5 also: 40 percent of respondents work on multiple platforms. Page 8: 57 percent rely on delivery work as
+primary income. These targets live in test/targets.tsv only, never in code/ or in the generator of made-up files.
+
+MATCH RULE (for real data), in full: within 4 percent in levels and the same direction; AND, when the number has
+one or two digits or the band would also pass a wrong variant or "no effect", it must round to the printed digits.
+Both conditions hold together. For 32.19 and 23.62: within 4 percent AND rounding to 32.19 and 23.62 at two decimals
+(the band 30.9 to 33.5 would also pass the total-hours or listwise variants). Gate first: n = 534 and 421 (sum 955).
+Agreement between two computations of ours on made-up files: less than 0.000005 apart.
+
+INPUTS EXPECTED (not available): one file of survey responses, one row per person who began the survey (1,781 began,
+955 completed, page 4). Column names unknown; settings.json maps our names to theirs. Our names:
+resp_id, finished (1 completed / 0 not), channel, primary_platform (text), platforms (all platforms worked,
+separated by ";"), gender, race (";"-separated), age, education (text category), primary_income (Yes/No),
+hours_primary (hours a week on the primary platform), hours_all (hours a week on all platforms), earn_week (weekly
+earnings on the primary platform after expenses, without tips), tips_week, expenses_week, wait_pct (0-100),
+fever (0-100), app_fair (1-7), job_sat (1-7).
+
+CHOICES THE PAPER LEAVES OPEN (switch in code/settings.json = default; place in the paper; reason)
+1. sample = completed surveys only (finished = 1). Page 4: [paraphrased in this public copy] the
+   quantitative results rest on the 955 completed surveys only. Alternative: all who began.
+2. grouping = by the one primary platform: "Instacart" against every other answer, write-ins included (page 5:
+   "working primarily for Instacart or primarily for another food delivery platform"; 534 + 421 = 955, so every
+   completed respondent is in one group, once). Alternatives: none valid; "any Instacart" is a planted error.
+3. multi_platform_rows = one row per respondent (page 5: Table 2 is "specific to the primary platform"). A
+   respondent who works on several platforms is counted once, in the group of the primary platform.
+4. hours_source = hours_primary (page 9: "hours a week on the platform"; page 5: specific to the primary platform).
+   Alternative: hours_all. Which survey question gave hours is not printed; this is the reading that fits page 9.
+5. missing = available cases for each row of Table 2: a blank answer leaves the person out of that row's mean and
+   SD only; blanks are never zero. The group n in the header is all completed respondents of the group. The paper
+   does not say; Table 3 has 807, 645, 707 and 555 observations of 955, so item blanks exist. Alternative: listwise
+   over all Table 2 rows.
+6. sd = sample standard deviation with n - 1 (default of Stata's summarize and of most packages). Alternative: n.
+7. hours_trim = none (the paper names no cap or cleaning). Alternative: blank hours above 168 a week. Diagnostic:
+   the count of such answers is printed.
+8. hourly earnings (footnote 3, page 8): per person, weekly earnings after expenses divided by weekly hours, then
+   the mean over persons; "including tips" adds tips_week to the numerator. Hours of zero or blank: ratio blank.
+   expenses = already_net (the footnote speaks of "reported earnings, after expenses": the respondent reported the
+   net figure). Alternative: deduct expenses_week. Hours in the denominator follow switch 4.
+9. female = gender answer "Female" is 1, every other non-blank answer 0. Alternative: other answers blank.
+10. white = race answer includes "White" (alone or with another) is 1. Alternative: "White" alone.
+11. education: three categories (page 5). Map in settings.json: less than high school and high school or GED to
+    "high school or less"; some college and associate degree to "some college"; bachelor's and graduate degree to
+    "college degree or more". Associate degree is the open point; alternative: college degree or more.
+12. multiple platforms = two or more distinct platforms listed in "platforms" (primary platform included).
+13. primary income = "Yes" is 1, "No" 0.
+14. percent difference = (Instacart mean / other mean - 1) x 100 (page 9: 32.19 / 23.62 gives 36; the other base
+    gives 27). This is arithmetic on the two means.
+15. No weights (the paper names none) and no test for Table 2 (the paper states none; its tests are in Table 3,
+    which this build does not cover).
+
+NOT BUILT
+Table 3 (OLS of satisfaction and fairness on Instacart and controls): not part of the main number; left out to keep
+the build lean. The interviews (55) and their reading: not rebuildable, private.
+
+TESTS THAT MUST FAIL (planted errors, each a change in a copy of the code)
+P1 wrong filter on platform: Instacart group = anyone who lists Instacart among platforms worked.
+P2 multi-platform workers counted twice: one row per platform worked, grouped by that platform.
+P3 blanks coded as zero.
+P4 incomplete surveys kept (sample filter dropped).
+P5 wrong grouping: Shipt (the other grocery platform) put with Instacart.
+P6 total hours in place of hours on the primary platform.
+P7 hourly earnings as ratio of group means in place of mean of personal ratios.
+P8 SD with n in place of n - 1.
+The tests: our output equals a second, separate computation (test/independent.py, plain csv module) to less than
+0.000005 on every cell; group sizes sum to completed rows; no respondent counted twice; generator holds no printed
+number of the paper (a scan of test/make_fake.py).
+
+WHAT I HAD SEEN OF THE RESULT: the printed Table 2 and pages 4, 5, 8 and 9. No data exist to see.
+
+ADDED Tue Dec 29 11:45:58 PST 2026, after the first test run (no data exist, so no result was seen): two planted errors added to the list,
+P2b (multi-platform workers counted twice with the duplicate check removed, so the values must catch it) and P3b
+(blank numbers coded as zero; P3 as first written is stopped by the education map before any value test). The
+scan of the generator now covers every printed value of Table 2, Table 1 and the counts of pages 4 and 5; one
+parameter of the generator (0.6) was changed because the scan found it among the printed values.
+
+[Public copy, 29 December 2026: "Route 3 of the round note of 28 December" in the first line of WHAT THIS BUILD IS was replaced by "Approach" (an internal name).]
+
+[Public copy, 29 December 2026: the list of side numbers under MAIN NUMBER was replaced by a pointer to test/targets.tsv.]
