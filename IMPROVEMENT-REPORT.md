@@ -5,8 +5,8 @@
 | Study | Algorithmic Control in Platform Food Delivery Work |
 | Authors | Kathleen Griesbach, Adam Reich, Luke Elliott-Negri and Ruth Milkman, 2019 |
 | Version used | Socius 5 (2019), https://doi.org/10.1177/2378023119870041 |
-| Census score before | 3 of 7: method described in detail (a survey of 955 platform workers with its recruitment and the comparison of group averages stated, and 55 interviews); no code or data published |
-| Census score after | 4 of 7: code written from the paper for Table 2, tested on made-up files; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail (a survey of 955 platform workers with its recruitment and the comparison of group averages stated, and 55 interviews); no code or data published |
+| Census score after | 3 of 6: code written from the paper for Table 2, tested on made-up files; mark "our code, never run on the authors' data" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus, under the census project's improvement protocol |
 | Cost | 4.51 dollars at API list prices: 1.99 for the searches, the code and its checks and 2.52 for the second check and this repository |
